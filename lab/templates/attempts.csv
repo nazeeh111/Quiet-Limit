@@ -1,0 +1,1 @@
+job_id,build_code,process,utc,operator_alias,batch,machine,material_lot,part,started,accepted,rejected,status,reason,prior_job_id,record_sha256

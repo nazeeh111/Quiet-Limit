@@ -1,0 +1,1 @@
+tube_code,mount,utc,operator_alias,tube_id,analyzer,fs_hz,duration_s,source_level_db,temp_C,RH_percent,ambient_pa,blank_id,reference_id,calibration_id,preload_N,sealing,raw_relpath,raw_sha256,exclusion_reason,c_lo_m_s,c_hi_m_s,rho_lo_kg_m3,rho_hi_kg_m3,mu_lo_Pa_s,mu_hi_Pa_s,air_budget_sha256

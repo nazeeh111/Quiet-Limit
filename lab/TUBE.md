@@ -1,0 +1,31 @@
+# Tube operator instructions
+
+Test coded specimens in order.txt without the build drawings, nominal assignments, predicted curves or key. Preserve all first runs, invalid runs and remounts. The method below specifies this study. Follow the laboratory's controlled copy of [ISO 10534-2:2023](https://www.iso.org/standard/81294.html) for apparatus qualification and calibration. No standard compliance is claimed in advance.
+
+## Acquisition
+
+1. Use a rigid, constant 96 mm square bore with a flush holder and stiff backing platen. Measure internal dimensions, microphone distances and flushness using traceable instruments. The proposed distances upstream of the specimen plane are 0.200 and 0.260 m. For 343 m/s, the first empty-tube transverse cutoff is about 1,786 Hz and the first spacing singularity is about 2,858 Hz. Verify margins with actual air conditions and qualify plane waves, tube attenuation and source distance. Keep the near microphone at least two side lengths from the face. A transition to a round tube needs a separate calibration and study.
+2. Record acquisition system, microphone serials, preamplifiers, calibrator certificate, date, gain and phase matching, temperature, pressure, relative humidity, speed of sound and attenuation. Check the channels before and after each block and after changes. Retain blank terminated, sealed rigid plug and a traceable check sample. Retain raw waveforms for direct and swapped calibration in an unchanged sound field. Reject the block for a failed reference against its stated uncertainty, overload, excessive drift or an unresolved phase branch. Do not subtract blank absorption.
+3. Mount the code with the indicated face flush to the reference plane. Use a repeatable perimeter seal and measured preload. No front tape across the apertures, no unintended air gap. With openings masked temporarily, compare leakage with the blank floor. Unmask and make a second perimeter seal check. Save both spectra. Flag any detectable edge sensitivity beyond combined uncertainty. Photograph orientation. Remove the additional seal for the standard run.
+4. Use stationary broadband excitation covering at least 450–1,100 Hz. A proposed acquisition is synchronous 48 kHz, 1 s Hann records, 50% overlap and at least 64 accepted records per run. Verify signal to noise, absence of clipping and linearity with a second level 6 dB lower. Check loss compensation and stationarity. Store unprocessed paired time channels and sample clocks, window, estimator, FFT length and excluded records. Use integer 1 Hz bins 500 through 1,000 inclusive, no smoothing or clipping. Overlap does not double the number of independent averages.
+5. Remove and independently reseat each article for three complete mounts. Repeat reference checks and record each mounting force, orientation, fixture and seal. Do not just restart acquisition without remounting. Send signed raw-file inventories and all QC flags to the custodian. Keep operator identities pseudonymous.
+
+## Transfer and uncertainty convention
+
+Use exp(+i omega t) and x positive toward the source. A is the near microphone and B the far one on the specimen run. Enter the complex H1 ratio B/A, estimated as the mean of B times conjugate A divided by mean squared magnitude of A. Enter magnitude-squared coherence in [0,1]. Require at least 0.99 at every retained bin. Keep channel order B/A when the calibration microphones swap positions. With identical calibration field, the product of the two calibration transfers cancels the spatial factor. Its square root near +1 is the relative complex gain. Verify polarity and the branch independently. The reduction rejects a departure above 0.2 from unity. These thresholds are study choices.
+
+Use runs.csv and spectra.csv. Positive loss_np_m is an amplitude decay coefficient in nepers per metre. Positions, speed and loss must be measured. Supply a lower-case SHA-256 digest for each raw record. Keep the linkage to raw files. Use the validated complex transfer H after gain correction. For k = 2 pi f/c - i loss, x the near distance and l the spacing, the pressure convention gives
+
+    p(x) = exp(i k x) + R exp(-i k x)
+    R = exp(2 i k x) (H - exp(i k l))/(exp(-i k l) - H)
+    absorption = 1 - |R|^2.
+
+Provide simultaneous uncertainty radii over the complete predeclared comparison. U_H is the absolute complex radius on corrected H, including spectral variation and gain error. U_R_extra covers residual error in R due to spacing, reference plane, c, attenuation, fit and validated systematic effects not already counted. Neither is a relative percent. Require positive, traceable values. Do not enter zeros for unknown effects. If |exp(-i k l)-H| is D, the exact transfer-only radius is bounded by
+
+    |exp(2 i k x)| |exp(i k l)-exp(-i k l)| U_H / (D (D-U_H)).
+
+The denominator must stay positive. The full radius adds U_R_extra. Use a calibrated simultaneous procedure, for example Bonferroni-valid two-sided component intervals from a justified observation model at a 5% family error rate over all real and imaginary components, bins, specimens, mounts and fitted calibration quantities. Convert rectangles to radii and propagate all remaining dependencies with a joint bound. Document degrees of freedom, correlations, resampling blocks, coverage assumptions and systematic ranges. Three mounts alone do not supply a simultaneous error model. Keep results descriptive if this is unavailable.
+
+Before the coded run, perform an independent repeatability pilot with reference loads. Target simultaneous U_R below 0.008 at 500 and 1,000 Hz. Record inability to resolve a threshold. Keep the full set of bins and remounts. Separately record simultaneous intervals for c, air density and dynamic viscosity, including the method and ambient environmental uncertainty, in runs.csv. The requested controlled speed range is 342.85 to 343.15 m/s. The custodian applies the other qualification conditions. The looser software input checks only screen for implausible data. They do not certify an environmental match.
+
+Freeze all accepted and excluded raw runs before learning any design assignments. A failed QC condition leaves coverage unresolved. Correcting a failed measurement requires a fresh recorded run linked to the original.

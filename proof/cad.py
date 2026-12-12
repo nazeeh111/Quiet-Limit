@@ -1,6 +1,5 @@
 """Read back the fabrication kit. No imports from the generator."""
 import csv
-import json
 import math
 import struct
 import argparse

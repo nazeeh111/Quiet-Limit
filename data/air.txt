@@ -1,0 +1,4 @@
+robust from 999/2 to 500 Hz reference-equivalent 1 leaves 802530 ppm lower
+robust from 1000 to 1001 Hz reference-equivalent 1 leaves 802790 ppm lower
+reserve from 999/2 to 500 Hz reference-equivalent 1 leaves 817273 ppm lower
+reserve from 1000 to 1001 Hz reference-equivalent 1 leaves 839901 ppm lower

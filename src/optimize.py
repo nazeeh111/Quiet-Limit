@@ -5,7 +5,7 @@ are used as a coarse prefilter. A polytope over corners refines the frequency
 score. Neither test is a continuous error certificate.
 """
 from argparse import ArgumentParser
-from itertools import product, combinations_with_replacement
+from itertools import product
 from math import sin, cos, pi
 from .model import tile_y, geometry
 

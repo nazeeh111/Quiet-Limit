@@ -73,7 +73,7 @@ def verify(path=ROOT/'data/designs.json', *, full=True, verbose=False):
         f, signs, limit = WITNESSES[case]
         value = point(tiles,h,f,signs)
         require(value.hi*10**6<limit*S, 'unexpected witness value')
-        print('  box witness', f,'Hz', signs, display(value),flush=True)
+        print('  manufacturing stress test', f,'Hz', signs, display(value),flush=True)
         if last is not None and full:
             bad = ladder(case,10000,last,step=1000,tol=1,verbose=verbose)
             require(not bad, f'inconclusive depth slices {bad[:3]}')

@@ -1,0 +1,940 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.92in,bottom=1in,footskip=0.48in]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The thickness cost of manufacturing tolerance in a passive acoustic absorber},pdfauthor={},pdfsubject={Acoustic absorption and robust design}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\mus}{\,\mu\mathrm{m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\parindent}{1.28em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.75em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{3pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\title{\vspace{-3em}\bfseries\LARGE The thickness cost of manufacturing tolerance\\[3pt] in a passive acoustic absorber}
+\author{}
+\date{\vspace{-3.5em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much extra depth is needed to absorb at least 80\% of normally incident
+sound throughout 500--1,000 Hz? We distinguish a one-port compliance bound
+from a minimum over manufacturable drawings. For four independently selected
+microperforated tile types, repeated in a rigid-backed square array, we bound
+the nominal optimum between 34.755 and 34.756 mm and the robust optimum
+between 42.441 and 42.442 mm. The resulting premium is strictly between
+7.685 and 7.687 mm in the stated model. A checker excludes thinner drawings
+over continuous depth and certifies feasible ones over continuous frequency
+and independent bore, depth and wall errors. Simply designing for a 5\%
+frequency dilation gives a 37.798 mm panel that can fall below 73\% under
+those errors. We derive a separate necessary condition from the distance
+between two admissible spectra and show why no universal dilation surcharge
+follows from passivity. Alternative loss and coupling models predict failures on two
+planned challenges. Predictions and fabrication files are frozen for a blinded
+test. No physical performance or yield has been established.
+\end{abstract}
+
+\section{Question and answer}
+
+Let $A(f)$ denote the fraction of incident power absorbed at frequency $f$.
+The target is $A\geq 4/5$ for every $f$ in $\calB=[500,1000]\Hz$. An air
+cavity, a rigid termination, linear response and normal incidence define the
+starting problem. To specify a manufacturing guarantee one also needs a set
+of drawings $\mathcal X$, an uncertainty set $E(x)$ for each drawing, and a
+map from the realized article to its response. We study the premium
+\begin{equation}
+ D_E-D_0,\qquad
+ D_E=\inf_{x\in\mathcal X}\{D(x):\
+ \inf_{e\in E(x),\, f\in\calB} A_{x,e}(f)\geq 4/5\}.
+ \label{eq:goal}
+\end{equation}
+Here $D$ is the total nominal front-to-back distance, including face and
+back. The subscript $0$ sets all errors to zero. Since $0\in E(x)$, the
+premium is nonnegative. Subtracting two lower bounds on $D_E$ and $D_0$
+would not give a lower bound on this difference.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Objective & Excluded through & Feasible & Certified floor & Evaluation set\\
+\midrule
+Nominal & 34.755 & 34.756 & 0.800007 & center, 500--1,000 Hz\\
+Widened & 37.797 & 37.798 & 0.800005 & center, 475--1,050 Hz\\
+Robust & 42.441 & 42.442 & 0.800002 & full box, 500--1,000 Hz\\
+Reserve & --- & 43.000 & 0.810032 & full box, 500--1,000 Hz\\
+\bottomrule
+\end{tabular}
+\caption{Total thickness in mm. Exclusion includes the stated endpoint.
+Floors are rigorous lower enclosures rounded down in the model of
+Section~\ref{sec:model}. The last row is an additional feasible choice.}
+\label{tab:opt}
+\end{table}
+
+\noindent
+Table~\ref{tab:opt} answers~\eqref{eq:goal} for the tool list defined below.
+On a $1\mus$ nominal depth grid the first three feasible values are exact
+minima. With continuous depth each is within $1\mus$ of the corresponding
+optimum. These numerical resolutions concern an optimization problem.
+A printer need not resolve a micrometre to make the problem meaningful.
+Whether a given process meets the error box requires metrology.
+
+\section{A bound before choosing a geometry}
+\label{sec:universal}
+
+\subsection{Static compliance and the logarithmic integral}
+
+Write $Z_0=\rho c$ and $B_0=\rho c^2$. Let $C$ be the static volume
+compliance per unit face area. Put $\ell=B_0C$, a length. We assume a passive linear time-invariant
+one-port with a real impulse response and a reflection coefficient $R(p)$
+analytic and bounded by one in $\Real p>0$. The reference plane is at the
+front face. At zero frequency the sample is closed and has finite compliance.
+The input velocity divided by pressure is $Cp+o(p)$, so
+\begin{equation}
+ R(x)=1-2Z_0Cx+o(x),\qquad x\downarrow0,\quad x>0.
+ \label{eq:static}
+\end{equation}
+In a single propagating channel $A=1-|R(\ii 2\pi f)|^2$. With additional
+outgoing channels the latter can overestimate dissipation. The same necessary
+bound for absorption follows if the scalar reflected mode has the stated
+analyticity and normalization and $A\leq 1-|R|^2$.
+
+\begin{proposition}[Wavelength bound {\cite{Yang,Norris}}]
+Set $g(f)=-\log(1-A(f))$, with natural logarithms. Then
+\begin{equation}
+ \calL(g):=\frac{c}{4\pi^2}\int_0^\infty g(f)\frac{\dd f}{f^2}
+ =\frac{1}{4\pi^2}\int_0^\infty g(c/\lambda)\dd\lambda
+ \ \leq\ \ell .
+ \label{eq:yang}
+\end{equation}
+If $C=D/B_{\rm eff}(0)$, this gives Yang et al.'s thickness inequality
+$D\geq [B_{\rm eff}(0)/B_0]\,\calL(g)$.
+\end{proposition}
+
+\begin{proof}
+Map the disk to the right half-plane by $p=x(1+z)/(1-z)$.
+For $x$ small, $R(x)\ne 0$. Jensen's inequality for the logarithm of
+the modulus of an analytic function on concentric circles, followed by
+Fatou's lemma for $-\log |R|$, gives the boundary inequality
+\[
+ -\log |R(x)|\ \geq\
+ \frac{2x}{\pi}\int_0^\infty
+ \frac{-\log |R(\ii\omega)|}{x^2+\omega^2}\dd\omega .
+\]
+The kernel is the image of uniform angular measure and the boundary
+modulus is even. One may also apply the submean inequality to
+$\max(\log |R|,-M)$ before taking the boundary and $M\to\infty$ limits.
+Divide by $x$, use~\eqref{eq:static} and monotone convergence, then use
+$g(\omega/2\pi)\leq-2\log|R(\ii\omega)|$. The changes of variable
+$\omega=2\pi f$ and $\lambda=c/f$ give~\eqref{eq:yang}. Reflection zeros
+and delays can leave slack. No minimum-phase assumption is needed.
+\end{proof}
+
+With only the specified band known, replace $g$ by
+$g_*=\log(5)\mathbf 1_{\calB}$. For $c=343\,\mathrm{m/s}$ the required
+logarithmic wavelength integral is at least
+$343\log(5)(1/500-1/1000)\,\mathrm m\simeq0.5520372\,\mathrm m$.
+The required compliance length is
+\begin{equation}
+ L_*=\calL(g_*)\in[13.98326573,13.98326574]\mm .
+ \label{eq:target}
+\end{equation}
+All decimal intervals explicitly called enclosures use outward endpoints.
+An approximation sign or a reported simulation denotes an estimate.
+The published 2017 demonstration reports 10.86 cm physical thickness
+against 10.36 cm inferred from its own spectrum~\cite{Yang}. We reproduce
+the inequality and its normalization here. Those two historical numbers
+are reported values, without a new integration of the original raw trace.
+
+\paragraph{Independent normalization check.}
+Take a dimensionless series impedance
+$Z(p)=r+mp+K/p$ with $r,m,K>0$. Then $R=(Z-1)/(Z+1)$,
+$\ell=c/K$, and
+\[
+ g=\log\frac{(r+1)^2+(m\omega-K/\omega)^2}
+                  {(r-1)^2+(m\omega-K/\omega)^2}.
+\]
+For $a>0$, the integral of $2a/[a^2+(m\omega-K/\omega)^2]$ against
+$\dd\omega/\omega^2$ is $\pi/K$. Indeed, for this kernel the substitution
+$\omega\mapsto K/(m\omega)$ interchanges the weights $m$ and $K/\omega^2$.
+Their sum is the derivative of $m\omega-K/\omega$. Integrating in $a$
+from $|r-1|$ to $r+1$ thus gives $\calL(g)=\ell\min(r,1)$, also at
+$r=1$ by a limit. This check detects both a missing power-to-amplitude
+factor and a missing $2\pi$.
+
+\subsection{Which static modulus?}
+
+For connected ideal gas of volume fraction $\phi$ with immobile walls
+and no other storage, uniform static strain gives
+$C=\phi D/B_{\rm gas}$. An adiabatic gas law would give $B_{\rm gas}=B_0$.
+Isothermal equilibration instead gives $B_{\rm gas}=B_0/\gamma$ for the
+same ambient gas. With the illustrative $\gamma=1.4$ and \(\phi\leq1\),
+the latter only implies $D\geq L_*/1.4\simeq9.9880\mm$.
+A rigid back fixes neither $\phi$ nor internal stiffness. Flexible walls,
+inclusions and sealed volume require an independent estimate of $C$. The robust
+necessary condition applies separately to every realization, so in
+particular $\inf_e B_0C_e\geq L_*$. The static modulus in this statement
+cannot be replaced by a fitted modulus at 750 Hz.
+
+Ge et al.~\cite{Ge} analyze the isothermal limit for multiresonant and
+double-porosity systems. Zhang et al.~\cite{ZhangStiff} identify the
+system stiffness as the controlling resource and examine the additional
+compressibility of porous fillings. Qu et al.~\cite{Qu} also consider
+duality and two-port constraints. Their extra transmission channel is
+absent here.
+
+\section{Dilation, shape change and necessary extra compliance}
+\label{sec:shape}
+
+\subsection{Two different dilation questions}
+
+Suppose exactly $A_s(f)=A_1(sf)$ for all $s\in[s_-,s_+]$ with
+$s_-=19/20$, $s_+=21/20$. The image of the connected rectangle
+$[s_-,s_+]\times\calB$ under multiplication is $[475,1050]\Hz$.
+Consequently the robust constraint is \emph{equivalent} to the widened
+nominal constraint. For any common admissible set of such designs their
+optima coincide. Widening is then optimal by equality of feasible sets.
+
+At the level of the nominal spectrum alone, the required integral ratio is
+\begin{equation}
+ \frac{1/475-1/1050}{1/500-1/1000}
+   =\frac{460}{399}\simeq1.152882 .
+ \label{eq:dilate}
+\end{equation}
+This gives $\calL(g_1)\geq16.12105823\mm$ rounded down. If the dilation
+holds globally, a second change of variable yields
+$\calL(g_s)=s\calL(g_1)$. When every member has the same upper budget
+$\ell_{\max}$, one must therefore have
+\begin{equation}
+ \ell_{\max}\geq s_+\frac{460}{399}L_*=\frac{23}{19}L_*
+ \ \geq16.92711114\mm .
+ \label{eq:uniform}
+\end{equation}
+The respective increases in required budget are about 15.29\% and 21.05\%.
+They have different hypotheses. For the lower bound at $s_+$ it suffices that the relation hold
+also over $[475/s_+,1050/s_+]\Hz$ for that member. Neither
+percentage in itself gives the increase in optimal physical depth.
+
+\subsection{A condition for two nonidentical spectra}
+
+\begin{proposition}[Spectral spread]
+For any two realizations $u,v$ meeting the target,
+\begin{equation}
+ \frac{\ell_u+\ell_v}{2}
+ \ \geq\ L_*+\tfrac12\calL(|g_u-g_v|).
+ \label{eq:spread}
+\end{equation}
+Any subband suffices for a lower bound on the difference term.
+\end{proposition}
+\begin{proof}
+Use $g_u+g_v=2\min(g_u,g_v)+|g_u-g_v|$ almost everywhere,
+$\min(g_u,g_v)\geq g_*$ and~\eqref{eq:yang} twice. Finite budgets
+guarantee finite integrals. An isolated perfect match is immaterial.
+\end{proof}
+
+This gives a penalty relative to the rectangular target if spectral
+separation is forced. For example, if $\ell_j\leq\beta_jD$ for $j=u,v$,
+then $D\geq(2L_*+\calL(|g_u-g_v|))/(\beta_u+\beta_v)$.
+To apply this to an entire design family one needs a lower bound on the
+separation uniform over that family. Taking the pointwise maximum over
+different articles and applying the one-port integral to it would generally
+be unjustified.
+
+\subsection{Why variation alone cannot force a fixed surcharge}
+
+Here is a construction at the level of passive transfer functions.
+Let $g$ be a nonnegative smooth compactly supported function of positive
+frequency, zero near zero. Define
+\begin{equation}
+ R_g(p)=\exp\left\{-\frac{1}{\pi}\int_0^\infty
+ \frac{p\,g(\omega/2\pi)}{p^2+\omega^2}\dd\omega\right\}.
+ \label{eq:outer}
+\end{equation}
+The kernel is half the sum of $(p-\ii\omega)^{-1}$ and
+$(p+\ii\omega)^{-1}$. Its real part is positive in the right half-plane.
+The boundary Poisson integral gives $|R_g(\ii2\pi f)|^2=\exp[-g(f)]$.
+Expansion at zero gives $\ell=\calL(g)$. Thus the Cayley transform
+$(1+R_g)/(1-R_g)$ is a passive normalized impedance with the prescribed
+static limit when $g$ is nonzero.
+
+Approximate $g_*$ from above with arbitrarily thin smooth shoulders.
+Add a small convex combination of two distinct smooth, nonnegative
+bumps with disjoint supports inside the band and equal $\calL$. Every
+combination has the same compliance and satisfies the target. The
+responses change shape while their common cost tends to $L_*$.
+Consequently there is no positive percentage surcharge solely for the
+existence of shape variation in this abstraction. Similarly one can
+approach~\eqref{eq:uniform} using a smooth majorant of the widened target,
+$R_g(sp)$ and a delay factor
+$\exp[-2(s_+-s)\calL(g)p/c]$ to equalize static slopes.
+These sharpness statements concern analytic one-ports. They do not
+assert a realization in printed gas cavities.
+
+\section{A specified panel and manufacturing set}
+\label{sec:model}
+
+We use a local equivalent circuit. The front pressure is common to all
+tiles, tile volume velocities add, walls and backing are rigid, holes
+are straight, and all acoustic motion is linear. The center drawing is a
+$96\mm$ square with a $4\times4$ array of pitch $P=24\mm$. Four nominal
+positions form a $2\times2$ motif repeated twice along each axis.
+All objectives share the footprint, stock, process and tool menu. Assume machined microbores in a rigid aluminium face
+over separately printed and finished unfilled rigid resin cups.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.96\linewidth]{geometry.pdf}
+\caption{The robust upper endpoint. Each letter has a square array of
+bores. The plan shows one repeat. The section shows the nominal clear
+depth, face and back. The wall on each side belongs to its own tile.}
+\label{fig:geometry}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+Arm & A & B & C & D & $H$ in mm\\
+\midrule
+Nominal & $3/650$ & $3/650$ & $6/450$ & $10/350$ & 31.756\\
+Widened & $3/650$ & $3/650$ & $6/450$ & $11/350$ & 34.798\\
+Robust & $3/700$ & $7/350$ & $10/300$ & $11/350$ & 39.442\\
+Reserve & $3/700$ & $7/350$ & $8/350$ & $10/400$ & 40.000\\
+\bottomrule
+\end{tabular}
+\caption{Drawings. An entry $n/d$ means $n^2$ bores on a regular square
+grid, with diameter $d$ in micrometres. The bore centers lie half a grid
+pitch from the edges. $D=H+3\mm$ includes the 1 mm face and 2 mm back.}
+\label{tab:plans}
+\end{table}
+
+For enumeration allow $10\leq H/\mathrm{mm}\leq60$ continuously, and
+choose each of the four positions independently from ten counts
+$n$ (3 to 12) and eleven diameters $d$ (300 to $800\mus$ in $50\mus$ steps). Coincident positions are allowed. Tile permutation has no effect in
+this model. The design search includes even tools that could clash with a
+wall. Exclusion for this superset also excludes every admissible subset. A $10\mus$ placement tolerance and $20\mus$ minimum clearance
+from the projected wall leave 85 tools, or 2,331,890 multisets.
+With all lengths in micrometres this requires
+\[
+ 12000/n-880-(d+10)/2-10\geq20.
+\]
+All drawings in Table~\ref{tab:plans} satisfy this stronger rule.
+The minimum clearance after the allowance is about $20.91\mus$.
+Registration has no acoustic effect in this model.
+
+For every hole independently allow diameter $d\pm10\mus$ and axial
+length $t=1000\pm25\mus$. For every tile independently allow a clear
+depth $h=H\pm200\mus$ and a per-side wall inset $w=800\pm80\mus$.
+Write $\phi=(1-2w/P)^2$. Only the clear area matters here, so allowing
+each wall to vary independently within those extremes does not enlarge the
+area interval. The floor takes up depth variation within the prescribed
+exterior envelope. The model includes a superset of realizable errors,
+including uncorrelated length errors in a common face. This choice is
+deliberately conservative. The dimensions are acceptance specifications,
+with no assertion of process yield.
+
+\subsection{Dynamics of a cell}
+
+Use SI quantities, $\rho=1.204\ \mathrm{kg/m^3}$,
+$\mu=1.82\times10^{-5}\ \mathrm{Pa\,s}$ and $c=343\ \mathrm{m/s}$
+as exact inputs to the model. Put $p=\ii\omega$, $\omega=2\pi f$,
+$k=\omega/c$, $z^2=p\rho d^2/(4\mu)$, and take roots with positive real
+part. A tile of identical holes has open fraction $\sigma=\pi n^2d^2/(4P^2)$.
+Evaluate this expression separately for each actual hole diameter.
+Use the normalized aperture impedance and tile admittance
+\begin{align}
+ Z(d,t)&=\frac{\rho p t\,I_0(z)/I_2(z)+0.85\rho p d+\sqrt{\mu\rho p}}
+                    {\rho c\,\sigma},\qquad
+ U=\avg_{\rm holes} Z^{-1}, \label{eq:neck}\\
+ B&=\cot(kh)/\phi,\qquad y=(U^{-1}-\ii B)^{-1},\qquad
+ Y=\avg_{\rm tiles}y,\label{eq:cavity}\\
+ R&=(1-Y)/(1+Y),\qquad
+ A=\frac{4\Real Y}{|1+Y|^2}.\label{eq:abs}
+\end{align}
+Here $I_j$ is a modified Bessel function. The $n^2$ in $\sigma$ cancels
+the count in the hole average. Equation~\eqref{eq:neck} uses the circular
+oscillatory Stokes solution and an isolated-hole end mass as in
+the microperforated-panel treatment reviewed by Cobo~\cite{Cobo}.
+The last term is our passive completion of the usual real edge resistance.
+It equals $(1+\ii)\sqrt{\mu\rho\omega/2}$ on the frequency axis.
+We test the choice separately below. The duct cavity uses its full
+lossless cotangent. This approximation omits heat diffusion, jetting,
+elastic interfaces, hole interaction and the nonuniform exterior field.
+
+The model is passive as a function of $p$. In the expansion used in
+Section~\ref{sec:check}, the tube impedance consists of a positive
+constant, a positive inertance and positive multiples of $p/(a+bp)$
+with $a,b>0$. The edge term is positive real. The cavity contribution
+$\coth(ph/c)/\phi$ is positive real as well. Series and parallel combination
+preserve the property. Near zero the cavity pole dominates, giving
+$\ell=\avg_{\rm tiles}\phi h$. Air in the neck stores kinetic energy
+but has no separate compressibility in this circuit. Actual static storage
+must include any connected neck volume and actual thermal conditions.
+
+Consequently the integral alone requires a nominal
+$D\geq3\mm+L_*/(1-1.6/24)^2\simeq19.0522\mm$ in this circuit.
+The least compliant in-box realization strengthens this to
+$D\geq3.2\mm+L_*/(1-1.76/24)^2\simeq19.4840\mm$.
+Their difference is not the optimized premium. The much stronger exclusions
+in Table~\ref{tab:opt} account for simultaneous matching and loss.
+
+\section{Certificates on continuous sets}
+\label{sec:check}
+
+\begin{theorem}[Catalogue optimum]
+For~\eqref{eq:neck}--\eqref{eq:abs} and the independent closed intervals
+of Section~\ref{sec:model}, the brackets of Table~\ref{tab:opt} hold.
+In particular,
+\begin{equation}
+ 7.685\mm < D_E-D_0 < 7.687\mm ,
+ \qquad 22.111\% < (D_E-D_0)/D_0 < 22.118\% .
+ \label{eq:result}
+\end{equation}
+The comparisons hold both in the enlarged enumeration and after imposing
+the stated bore clearance.
+\end{theorem}
+
+\noindent
+This is a computer-assisted theorem. We give the analytic reductions,
+finite predicates and implementation details needed to repeat it. The
+integer checker is separate from the floating-point proposal generator.
+A coarse sample, a successful optimization run or the failure of a solver
+to improve a candidate is never an acceptance criterion.
+
+\subsection{Complex enclosures without a tabulated special function}
+
+Put $a=\omega\rho d^2/(4\mu)$ and
+$q_j=I_j(z)/(zI_{j-1}(z))$. The Bessel product and recurrences
+\cite{DLMF} give, for the positive zeros $b$ of $J_{j-1}$,
+\begin{equation}
+ q_j=\sum_b\frac{2}{b^2+\ii a}
+     =\frac{1}{2j+\ii a q_{j+1}},\qquad
+ \frac{I_0(z)}{I_2(z)}=1+\frac{8}{\ii a}+2q_3 .
+ \label{eq:bessel}
+\end{equation}
+Indeed $I_{j-1}(z)/z^{j-1}$ has product factors $1+z^2/b^2$.
+Logarithmic differentiation and the derivative recurrence give the
+sum. Consecutive-order recurrences give both rational identities.
+The positive series at zero sums to $1/(2j)$ by the leading coefficients.
+Thus $\Real q_j\geq0$, $\operatorname{Im}q_j\leq0$ and
+$|q_j|\leq1/(2j)$. Start $q_{26}$ in
+$[0,1/52]+\ii[-1/52,0]$ and recurse to $q_3$. This encloses the
+tail irrespective of whether a zero-tail approximation would be adequate.
+
+Use integer lattice spacing $10^{-20}$ for interval endpoints.
+Products, division and square roots use directed integer rounding.
+Machin's identity with consecutive alternating partial sums encloses
+$\pi$. For $\log 5=2\operatorname{atanh}(2/3)$ use 65 terms and a
+geometric tail. For positive cavity arguments below 1.4 radians,
+monotonicity reduces cotangent bounds to two endpoints. Sine and cosine
+use alternating terms through index 13 starting at zero, with the next
+term bounding the remainder. Division by a nonpositive lower bound is
+forbidden. To enclose $1/(x+\ii y)$ for $x>0$, split at $y=0$ if needed.
+In a positive quadrant the maximum of $x/(x^2+y^2)$ occurs at the
+smallest $y$ and the nearest allowed $x$ to that $y$. Its minimum is at
+one of the two endpoints in $x$ at the largest $y$. Interchange variables
+and reflect signs for the other coordinate.
+
+\subsection{From individual bores to an entire array}
+
+For fixed $f$, $Z$ is affine in $t$. Enclose the two endpoint curves in
+$d$ and take a convex hull. A useful interpolation bound follows from
+\eqref{eq:bessel}. Differentiating each summand, using
+$a\propto d^2$ and $a/|b^2+\ii a|\leq1$, yields
+\[
+ |q_3|\leq\tfrac16,\qquad |d q'_3|\leq\tfrac26,\qquad
+ |d^2q''_3|\leq\tfrac{10}6 .
+\]
+These bounds are summable uniformly on the diameter intervals, by
+comparison with $\sum_b2/b^2$. In particular
+$|d^4(d^{-2}q_3)''|\leq(6+8+10)/6=4$.
+Writing $P_v=32\mu t/(\rho c d^2)$ and
+$E_v=\sqrt{\omega\mu/\rho}/c$, the resulting curvature bound is
+\begin{equation}
+ |d^2 Z''|\leq
+ \frac{20P_v+14kt+1.70kd+6 E_v}{\sigma}.
+ \label{eq:bend}
+\end{equation}
+The $14kt$ includes the bare $d^{-2}$ contribution and the term
+$2q_3 d^{-2}$. All terms decrease with $d$ after division by $\sigma$.
+Use the smallest diameter, largest length and highest frequency of a box.
+On a chord of diameter span $\Delta d$ enlarge both endpoint rectangles
+by $\sup|Z''|(\Delta d)^2/8$ in each coordinate. Scalar interpolation
+applied to real and imaginary parts proves containment.
+
+To invert an enclosing polygon in the open right half-plane, it suffices
+to enclose the reciprocal of its boundary. Every real linear projection
+of a holomorphic reciprocal is harmonic. On a straight subedge with ends
+$u,v$ and $z=(1-\tau)u+\tau v$,
+\[
+ \left|\frac{1}{z}-\frac{1-\tau}{u}-\frac{\tau}{v}\right|
+ =\frac{\tau(1-\tau)|u-v|^2}{|uvz|}
+ \leq\frac{|u-v|^2}{4m^3},
+\]
+where $m>0$ is a lower bound on the modulus along the edge. The
+implementation rounds the point-to-segment distance down and the added
+box out. Take the convex hull of the resulting rectangles. The segment
+and point cases follow directly.
+
+The first inversion encloses every hole admittance and therefore every
+average $U$, even for a mixture of different lengths and diameters.
+Invert again, add the whole vertical segment for $-\ii B$, and invert
+once more for $y$. The program factors $n^2$ out of the first steps and
+restores it after the last reciprocal. Each position has four replicas
+whose average lies in the same convex enclosure. The Minkowski sum
+of the four position polygons therefore encloses $4Y$. In particular this
+calculation does not force all replicas to share an error.
+
+For $0<\alpha\leq1$, clearing the denominator of~\eqref{eq:abs} gives
+\begin{equation}
+ A\geq\alpha\quad\Longleftrightarrow\quad
+ \left|Y-\left(2/\alpha-1\right)\right|^2
+ \leq (2/\alpha-1)^2-1 .
+ \label{eq:disk}
+\end{equation}
+A disk is convex. Evaluate~\eqref{eq:abs} at each sum vertex divided by
+four, rounding down. For a frequency interval, all operations above use
+the full interval. Bisect if the floor is insufficient and increase the
+diameter and edge resolution near tight points. Children share their
+endpoint. A depth limit on the subdivision tree produces an error, never
+a pass. The nominal and widened checks can use direct tile rectangles
+since all their errors are zero. The four successful covers have
+53, 54, 124 and 134 leaves, respectively, in Table~\ref{tab:opt} order.
+
+\subsection{Excluding thinner alternatives}
+
+For $\alpha=4/5$ the disk for $4Y$ has center $(6,0)$ and radius
+$\sqrt{20}$. Let $J$ be a closed interval of nominal depths. At one
+legal frequency take a real two-vector $v$ and a finite list of legal
+error states for each tool $i$. The corresponding scores and a necessary condition for every feasible quartet are
+\begin{equation}
+ b_i=\max_e\ \underline{v\cdot y_i(J,e)},\qquad
+ \sum_{j=1}^4 b_{i_j}\leq 6v_1+\sqrt{20}\,\|v\|_2 .
+ \label{eq:cut}
+\end{equation}
+The underline denotes a lower interval endpoint. Identify a complex
+number with its real coordinate pair. The maximizing choices can all
+occur at once, since tile groups are independent and repeating a given
+error on every bore in the group is allowed. The zero-error objectives
+use the singleton state. Thus~\eqref{eq:cut} is necessary throughout
+$J$. Using a finite list here is safe for exclusion. Checking only those
+states could not certify feasibility.
+
+There are $110$ tools and $\binom{113}{4}=6{,}438{,}740$ multisets.
+For each slice start with all $\binom{111}{2}=6{,}105$ unordered pairs
+with replacement. For a cut, discard a pair if even the smallest
+remaining pair sum cannot complete it. Inductively every pair of any
+feasible quartet remains, because its complementary pair also remains
+before the deletion. Represent a quartet uniquely by sorted indices
+$i\leq j\leq k\leq l$. For each first pair intersect the bit sets of
+second pairs with $k\geq j$ and sum below or equal to each residual cap.
+Sort scores to obtain these sets by a prefix lookup. All comparisons are
+integer, with the scaled cap rounded down. Stopping the intersection
+early only retains extra alternatives.
+
+For a remaining quartet, any explicit error realization and frequency
+whose entire sum rectangle is outside the disk rejects that slice.
+If necessary bisect and repeat on both closed children. The code starts
+at $H=10\mm$, uses slices no wider than 1 mm and refuses to accept a
+survivor at the final $1\mus$ resolution. The rejection frequencies and
+integer directions are fixed in the checker. They need no spacing
+assumption because a single strict violation suffices. There is no
+assumption that feasibility increases with depth.
+
+\paragraph{Completion of the proof.}
+The independent checking command \texttt{python3 -m proof.check}
+ends with zero surviving slices through cavity depths 31.755, 34.797
+and 39.441 mm. Adding 3 mm gives the excluded endpoints. The constructive
+covers above give the opposite endpoints. Existence of a minimum follows
+also from compactness and continuity over the finite tools and compact
+offset boxes. The same witnesses satisfy the clearance rule, and removing
+tools cannot reduce a minimum. Subtract the upper nominal endpoint
+from the lower robust endpoint and conversely to obtain~\eqref{eq:result}.
+This completes the computer-assisted proof. \hfill\qedsymbol
+
+\section{What breaks the widened-band prescription?}
+\label{sec:experiments}
+
+\subsection{A simulated bore deviation}
+
+Consider a uniform $10\mus$ undersize in the robust drawing with all
+other dimensions unchanged. On an isolated type C tile, the approximate
+main peak moves from 765.90 to 743.68 Hz, its height changes from 0.9750
+to 0.9520 and its full width at half maximum changes from 912.33 to
+925.78 Hz. These binary64 estimates use a 1 Hz search on 100--2,600 Hz,
+a local golden-section refinement and bisection of the two half-height
+crossings. This is a simulated print or finishing bias. A printer study
+by Sakagami et al.~\cite{Sakagami} provides experimental motivation for
+tracking aperture shape and thickness separately.
+
+Within the model there is also a direct proof of shape change.
+For a common $h$ the first positive absorption zero occurs at $c/(2h)$,
+where the closed cavity impedance has its first positive pole. Elsewhere
+the finite positive bore resistances give positive real admittance.
+Equality to a dilation on any open band would extend by real analyticity
+of the model on positive frequency, with removable admittance zeros at
+the cavity poles. The unchanged first zero forces $s=1$.
+For equal bores within a tile, its low-frequency resistance tends to
+$r_0=32\mu t/(\rho c d^2\sigma)$ and
+\begin{equation}
+ \lim_{\omega\downarrow0}\frac{A}{\omega^2}
+ =4\,\avg_{\rm tiles}\big[r_0 (\phi h/c)^2\big] .
+ \label{eq:dcshape}
+\end{equation}
+The coefficient increases strictly under undersizing since
+$r_0\propto d^{-4}$. This rules out $s=1$ as well. The extension is a
+mathematical property of the equations, with no claim of physical accuracy
+at the first cavity pole.
+
+\subsection{Adversarial specimens and a spread certificate}
+
+Denote the signs of diameter, length, depth and wall errors, respectively,
+by the bits of a number from least to most significant, with one meaning
+positive. Code 9 thus increases diameter and wall inset and decreases
+length and depth. Applying the same sign to every bore in a tile is
+an allowed subcase. At full error radii the following are rigorous
+point enclosures for manufacturing stress tests:
+\begin{center}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Drawing & A, B, C, D codes & Hz & Absorption interval\\
+\midrule
+Nominal & 9, 9, 9, 9 & 500 & $[0.70772668,0.70772669]$\\
+Widened & 6, 6, 9, 9 & 620 & $[0.72698246,0.72698247]$\\
+Robust & 9, 9, 9, 9 & 500 & $[0.80002171,0.80002172]$\\
+Reserve & 6, 6, 6, 9 & 766 & $[0.81206419,0.81206420]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two lie outside the respective zero-error tests.
+In particular the widened design passes every exact dilation but fails
+on an admissible mixed realization. Increasing the robust cavity to
+39.500 mm without retuning gives another failure, with codes 5, 6, 6, 6
+at 1,000 Hz and $A\in[0.79947916,0.79947917]$.
+
+For the robust upper endpoint compare code 6 throughout with code 9
+throughout. A lower bound on $\calL(|g_6-g_9|)$ is $2.562188\mm$.
+This makes the required mean compliance length in~\eqref{eq:spread}
+greater than $15.264360\mm$ for this particular pair. To reproduce this
+bound, enclose the two power reflectances on each closed 1 Hz interval.
+Overlaps contribute zero. Otherwise write $x$ for the upper endpoint of
+the lower interval and $y$ for the lower endpoint of the upper interval.
+Use the first ten positive terms of
+$2\operatorname{atanh}((y-x)/(y+x))$ as a lower bound on the logarithmic
+distance. Multiply by the exact integrated $1/f^2$ weight of the interval
+and round downward. This uses frequency enclosures, in contrast to
+sampled quadrature.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.98\linewidth]{response.pdf}
+\caption{Simulated response, sampled at 1 Hz. The horizontal dashed line
+marks 80\%. The split challenge uses codes 6, 6, 9, 9 at 80\% of each
+error radius, leaving fabrication headroom. The curves represent single
+geometries. The continuum proof uses polygons, not the plotted samples.}
+\label{fig:response}
+\end{figure}
+
+The nominal center drawing already spends about 17.3607 mm of compliance
+length within the band, versus the rectangular target's 13.9833 mm.
+The corresponding center contributions for the widened, robust and reserve
+drawings are approximately 17.0784, 19.0746 and 19.7547 mm.
+These are composite trapezoid estimates with a 0.25 Hz step.
+Halving the step from 0.5 Hz changes them by less than $0.00002\mm$.
+This is a convergence check only. No out-of-band integral is inferred.
+
+\subsection{Model risk before fabrication}
+
+The Stokes law is a simplifying choice. Boundary-layer losses depend on
+the cavity and neck geometry~\cite{Brandao}, and evanescent modes can
+couple adjacent elements~\cite{Cervenka}. We test three departures
+separately. First remove the imaginary part of the square-root edge term to
+compare with the usual resistive end correction on the real axis.
+Second use first-order thin side layers in the cavity. With clear width
+$b=P-2w$, set
+\[
+ \xi=(1-\ii)\frac{2}{b}\sqrt{\frac{2\mu}{\omega\rho}},\qquad
+ r=1+\xi,\qquad q=1+0.4\xi/\sqrt{0.71}.
+\]
+Replace $B$ by $\sqrt{r/q}\cot(kh\sqrt{rq})/\phi$.
+This wide-duct estimate neglects end walls and uses a Prandtl number of
+0.71. It applies only in the test band.
+
+Third, approximate the entrance velocity as constant on each tile in a
+rigid square tube of side $a_t=96\mm$. Let $v_{mn}$ be the vector of
+tile averages of the product of the two transverse cosine modes, each
+normalized to unit mean square across its coordinate. If $z_j=1/y_j$,
+the normalized velocity vector under unit plane-mode surface pressure
+solves
+\begin{align}
+ [\operatorname{diag}(z_j)+\ii M]u&=\mathbf 1,\qquad Y=\avg_j u_j,\\
+ M&=\frac{1}{16}
+ \sum_{\substack{0\leq m,n\leq N\\m+n>0}}
+ \frac{k\,v_{mn}v_{mn}^{\mathsf T}}
+ {\sqrt{(m^2+n^2)\pi^2/a_t^2-k^2}} .
+\end{align}
+The sign follows by projecting an exponentially decaying pressure field
+upstream of the face. This Galerkin model concerns tile-scale coupling.
+It does not resolve individual hole mouths, and the end mass may partly
+overlap with the entrance correction.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Drawing and challenge & Base & Edge & Layers & Modes & Modes and layers\\
+\midrule
+Nominal, center & .8000 & .7690 & .8049 & .8013 & .7979\\
+Widened, split & .7435 & .7493 & .7462 & .7458 & .7487\\
+Robust, center & .8560 & .8438 & .8563 & .8436 & .8406\\
+Robust, low & .8153 & .7882 & .8202 & .8231 & .8269\\
+Robust, high & .8139 & .8265 & .8109 & .7918 & .7891\\
+Reserve, low & .8295 & .8033 & .8338 & .8357 & .8388\\
+Reserve, high & .8511 & .8639 & .8474 & .8113 & .8081\\
+\bottomrule
+\end{tabular}
+\caption{Estimated minima on a 5 Hz grid, rounded to four decimals.
+Challenges use 80\% of error radii. Low uses four 9s, high uses
+5, 6, 6, 6. Modes uses $N=32$. The last column combines two changes.}
+\label{tab:stress}
+\end{table}
+
+All 16 target geometries were evaluated with $N=8,16,32$. Between
+16 and 32 the maximum sampled absorption change for modes alone
+was below 0.00030. This is not a bound on model discrepancy or truncation.
+Table~\ref{tab:stress} predicts failure of the thin robust drawing under
+two plausible changes. The reserve drawing merits a separate bench test.
+Its extra 0.558 mm does not guarantee robustness to model error.
+For a uniform bound $|R_{\rm true}-R|\leq\epsilon$, a certified floor
+$A_{\min}$ would suffice for the physical target if
+$\epsilon\leq\sqrt{0.2}-\sqrt{1-A_{\min}}$. The margins implied by
+Table~\ref{tab:opt} are only about $2.24\times10^{-6}$ and $0.01136$
+in reflection amplitude for the robust and reserve panels, respectively.
+Neither discrepancy bound is available.
+
+\subsection{A sufficient air-property qualification for the test}
+
+Correcting propagation in the tube leaves the gas dependence of the
+specimen itself. We therefore give a supplemental certificate. Use a
+subscript 0 for the stated reference air and put
+\[
+ \eta=\frac{\mu}{\rho c},\qquad a=(\eta_0/\eta)^{1/3}.
+\]
+Consider actual $c\in[342.85,343.15]\ \mathrm{m/s}$ and
+$a\in[0.9995,1.0005]$. Require independent absolute errors in $d,t,h,w$
+of at most $9,22,177,72\mus$, respectively, about the robust or reserve
+center. This smaller box contains all issued challenge targets. The
+following substitution into the reference model is exact:
+\begin{equation}
+ f'=a(c_0/c)f,\quad d'=ad,\quad t'=at,\quad h'=h/a,\quad w'=w .
+ \label{eq:air}
+\end{equation}
+Indeed $k'=ak$, $\sigma'=a^2\sigma$, and the groups
+$kd^2/\eta$, $kt/\sigma$, $kd/\sigma$, $\sqrt{k\eta}/\sigma$ and $kh$
+are unchanged. This preserves every normalized tile response.
+
+The transformed errors are contained in the box with half-widths
+$9.4,22.6,198,72\mus$ and $f'\in[499.5,1001]\Hz$. The original proof
+covers the intersection with $\calB$. Repeating the polygon calculation
+on the two remaining closed slivers with the transformed box gives lower
+floors of 0.802530 and 0.802790 for the robust panel, and 0.817273
+and 0.839901 for the reserve. The original curvature bound still applies
+because each chord and the full diameter range are smaller.
+The command \texttt{python3 -m scripts.air\_guard} checks this additional
+condition. This is a sufficient test of air and geometry together,
+without changing the reference optimization or establishing actual
+environmental control.
+
+\section{Experiment to discriminate the predictions}
+
+Zhang and Zhao~\cite{ZhangRandom,ZhangCorrection} treat stochastic
+parameters through moment prediction and learned corrections. Zhen et
+al.~\cite{Zhen} combine random and interval uncertainty and optimize
+bandwidth. He et al.~\cite{He} investigate robust underwater absorption
+with a mean-performance criterion. These are relevant alternatives when
+distributions or average performance drive the decision. Neither a high
+mean nor a finite sample of perturbations implies~\eqref{eq:goal}.
+Specimen preparation and edge constraints can change tube results
+\cite{Caiazzo}. A test of model transfer needs the actual dimensions
+and mounting history.
+
+The pretest package fixes four drawings and five planned coupons per
+drawing. Two independent center builds accompany the low, high and split
+challenges. A custodian commits the forecast inventory before fabrication,
+randomizes the order, gives a second operator only coded build files, and
+recodes articles for a separate measurement operator. Geometry is visible,
+so the blinding concerns predictions and assignments. All jobs, aborts,
+partial losses, failed parts and remakes enter an attempt ledger.
+Inspect every bore, wall, depth and exterior dimension with calibrated
+metrology. Classify uncertainty intervals against the center drawing's
+box. Test masked leakage and cross-leakage against a fixture blank and
+assess sensitivity to resealing. Preserve failed and unclassifiable
+articles in the report.
+
+Use a qualified two-microphone tube~\cite{ISO} with a flush backing,
+microphone interchange calibration and three independent remounts. For
+distance $x$ measured upstream, separation $l$, corrected far-to-near
+transfer $T$, and pressure $e^{\ii k x}+R e^{-\ii k x}$,
+\[
+ R=e^{2\ii kx}\frac{T-e^{\ii kl}}{e^{-\ii kl}-T}.
+\]
+Let the simultaneous complex error radius for $T$ be $U_T$, and put
+$d_T=|e^{-\ii kl}-T|>U_T$. Subtract the two fractional-linear expressions
+to obtain the conservative reflection radius
+\[
+ U_R=\frac{|e^{2\ii kx}(e^{\ii kl}-e^{-\ii kl})|U_T}
+            {d_T(d_T-U_T)}+U_{\rm extra}.
+\]
+The extra term must bound the other calibration, geometry and propagation
+effects. Use the minimum of $1-(|R|+U_R)^2$ over all accepted 1 Hz bins
+and remounts as the sampled endpoint. The laboratory must establish simultaneous coverage before using
+these intervals. The pretest pilot targets $U_R<0.008$ at the two band
+edges. At 1,000 Hz a predicted high-challenge value near 0.792 is only
+about 0.009 away from threshold in reflection amplitude.
+
+Report the primary robust arm and the secondary reserve arm separately.
+The shifted controls are intentional stress tests and have no independent
+error guarantee. A physical upper limit below 80\% contradicts transfer
+of the target to a robust specimen only under qualified assumptions,
+including air properties and measurement validity. The reserve model
+also permits a separate test at 81\%. Retain off-condition results as
+descriptive measurements. Even a pass on all coupons covers neither
+every intermediate frequency nor every manufactured article. No specimens, failed-print observations, tube traces or physical
+uncertainty estimates are available for this study.
+
+\section{Conclusions and reproducibility}
+
+Independent bore and cavity errors cost about 7.686 mm for the specified
+array. The width of the optimization bracket is 0.002 mm. A nominal
+band expansion alone understates the penalty for this process. Equality
+with a widened design follows under exact frequency dilation, while
+spectral separation gives a different necessary condition when the
+shape changes. The main practical uncertainty is the transfer from the
+circuit to a mounted panel.
+
+The accompanying code regenerates geometry, audits dimensions and meshes,
+checks the continuum proof and preserves a SHA-256 inventory of predictions
+and the measurement protocol. The sampled search uses a 42-term
+nonconstant Bessel series and a 5 Hz ranking grid. The checker uses
+neither. To reproduce the spectral spread run
+\texttt{python3 -m scripts.spread}. All figures and numerical tables
+are computed or specified here. The only historical thickness comparison
+is attributed to its source.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Yang}
+M. Yang, S. Chen, C. Fu and P. Sheng,
+Optimal sound-absorbing structures,
+\emph{Mater. Horiz.} \textbf{4}, 673--680 (2017).
+\doi{10.1039/C7MH00129K}.
+
+\bibitem{Norris}
+A. N. Norris, Integral identities for reflection, transmission, and
+scattering coefficients, \emph{J. Acoust. Soc. Am.} \textbf{144}, 2109
+(2018). \doi{10.1121/1.5058681}.
+
+\bibitem{Ge}
+C. Ge, N. Wang, X. Wang and Y. Li,
+Causal-constraint broadband sound absorption under isothermal process,
+\emph{Phys. Rev. Lett.} \textbf{134}, 237001 (2025).
+\doi{10.1103/jwvm-ntts}.
+
+\bibitem{ZhangStiff}
+Z. Zhang, X. Han, Y. Hu, B. Huang, H. B. Kilcoyne and L. Huang,
+On causality and upper limit of sound absorption under normal incidence,
+\emph{npj Acoustics} \textbf{2}, 21 (2026).
+\doi{10.1038/s44384-026-00053-w}.
+
+\bibitem{Qu}
+S. Qu, M. Yang, S. Huang, S. Liu, E. Dong, H. Y. Li and P. Sheng,
+Generalized causality constraint based on duality symmetry reveals
+untapped potential of sound absorption,
+\emph{Nat. Commun.} \textbf{16}, 10749 (2025).
+\doi{10.1038/s41467-025-65786-w}.
+
+\bibitem{Cobo}
+P. Cobo, Modelling of microperforated panel absorbers with circular and
+slit hole geometries, \emph{Acoustics} \textbf{3}, 665--678 (2021).
+\doi{10.3390/acoustics3040042}.
+
+\bibitem{DLMF}
+F. W. J. Olver and L. C. Maximon, Bessel functions,
+\emph{NIST Digital Library of Mathematical Functions}, Chap.~10,
+\href{https://dlmf.nist.gov/10.21.E15}{Eq.~10.21.15},
+\href{https://dlmf.nist.gov/10.27}{Sec.~10.27} and
+\href{https://dlmf.nist.gov/10.29}{Sec.~10.29}.
+
+\bibitem{Sakagami}
+K. Sakagami, M. Kusaka, T. Okuzono and S. Nakanishi,
+The effect of deviation due to the manufacturing accuracy in the parameters
+of an MPP on its acoustic properties. Trial production of MPPs of different
+hole shapes using 3D printing, \emph{Acoustics} \textbf{2}, 605--616
+(2020). \doi{10.3390/acoustics2030032}.
+
+\bibitem{Brandao}
+R. Brand\~ao and O. Schnitzer, Asymptotic modeling of Helmholtz resonators
+including thermoviscous effects, \emph{Wave Motion} \textbf{97}, 102583
+(2020). \doi{10.1016/j.wavemoti.2020.102583}.
+
+\bibitem{Cervenka}
+M. \v{C}ervenka and M. Bedna\v{r}\'ik,
+Analytical modeling of evanescent coupling in metasurface absorbers
+for enhanced low-frequency sound control,
+\emph{Wave Motion} \textbf{134}, 103509 (2025).
+\doi{10.1016/j.wavemoti.2025.103509}.
+
+\bibitem{ZhangRandom}
+W. Zhang and Y. Zhao, Sound absorption characteristics of the metamaterial
+with stochastic parameters, \emph{Int. J. Mech. Sci.} \textbf{287}, 109929
+(2025). \doi{10.1016/j.ijmecsci.2025.109929}.
+
+\bibitem{ZhangCorrection}
+W. Zhang and Y. Zhao, Prediction of sound absorption characteristics of
+metamaterial with stochastic parameters based on deep learning correction,
+\emph{Aerosp. Sci. Technol.} \textbf{180}, 113633 (assigned to January 2027).
+\doi{10.1016/j.ast.2026.113633}.
+
+\bibitem{Zhen}
+D. Zhen, Z.-Y. Wang, X.-H. Jiao, X.-A. Liu, W.-B. Shangguan and Q. Zhang,
+\href{https://zdxb.nuaa.edu.cn/zdgcxb/article/abstract/202201025}{Structural
+optimization of micro-perforated panel using random-interval mixed
+uncertainty theory}, \emph{J. Vibr. Eng.} \textbf{35}, 228--236 (2022).
+
+\bibitem{He}
+W. He, Y. Huang, Q. Huang and X. Zhou,
+Causality-inspired robust low-frequency broadband underwater sound
+absorption, \emph{Appl. Acoust.} \textbf{240}, 110951 (2025).
+\doi{10.1016/j.apacoust.2025.110951}.
+
+\bibitem{Caiazzo}
+A. Caiazzo, F. Kraxberger, G. Petrone, S. De Rosa and C. Adams,
+Identifying sources of variability in impedance tube sound absorption
+measurements with multivariate explainable machine learning,
+\emph{J. Sound Vib.} \textbf{643}, 120003 (2026).
+\doi{10.1016/j.jsv.2026.120003}.
+
+\bibitem{ISO}
+International Organization for Standardization,
+\href{https://www.iso.org/standard/81294.html}{ISO 10534-2:2023},
+Acoustics --- Determination of acoustic properties in impedance tubes ---
+Part 2. Two-microphone technique for normal sound absorption coefficient
+and normal surface impedance (2023).
+\end{thebibliography}
+\end{document}
