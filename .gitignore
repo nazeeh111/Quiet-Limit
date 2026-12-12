@@ -1,0 +1,11 @@
+/work/
+/build/
+/.stackplus-review/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+/private/
+/.venv/
+/lab/raw/*
+!/lab/raw/README.md

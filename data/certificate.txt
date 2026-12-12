@@ -1,0 +1,18 @@
+nominal [13.98326573, 13.98326574] mm compliance length
+dilated_nominal [16.12105823, 16.12105824] mm compliance length
+fixed_budget [16.92711114, 16.92711115] mm compliance length
+nominal 34756 um total (500, 1000) Hz {'lower_ppm': 800007, 'leaves': 53, 'max_level': 13, 'levels': {13: 2, 12: 1, 11: 1, 10: 1, 9: 11, 8: 12, 7: 7, 6: 4, 5: 4, 4: 9, 3: 1}}
+  box witness 500 Hz [9, 9, 9, 9] [0.70772668, 0.70772669]
+  all 6438740 multisets excluded on [10000, 31755 ] um
+wide 37798 um total (475, 1050) Hz {'lower_ppm': 800005, 'leaves': 54, 'max_level': 15, 'levels': {15: 2, 14: 1, 13: 1, 12: 1, 11: 1, 10: 1, 9: 1, 8: 11, 7: 8, 6: 15, 5: 5, 4: 6, 3: 1}}
+  box witness 620 Hz [6, 6, 9, 9] [0.72698246, 0.72698247]
+  all 6438740 multisets excluded on [10000, 34797 ] um
+robust 42442 um total (500, 1000) Hz {'lower_ppm': 800002, 'leaves': 124, 'max_level': 17, 'levels': {17: 2, 16: 1, 15: 1, 14: 1, 13: 5, 12: 1, 11: 4, 10: 1, 9: 8, 8: 41, 7: 13, 6: 46}}
+  box witness 500 Hz [9, 9, 9, 9] [0.80002171, 0.80002172]
+  all 6438740 multisets excluded on [10000, 39441 ] um
+reserve 43000 um total (500, 1000) Hz {'lower_ppm': 810032, 'leaves': 134, 'max_level': 9, 'levels': {8: 40, 7: 10, 6: 44, 9: 40}}
+  box witness 766 Hz [6, 6, 6, 9] [0.81206419, 0.81206420]
+39.500 mm cavity counterexample [0.79947916, 0.79947917]
+Optimal premium strictly between 7685 and 7687 um
+Percentage limits [22.11129013, 22.11129014] [22.11768090, 22.11768091]
+PASS continuous feasibility and catalogue exclusion
