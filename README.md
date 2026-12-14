@@ -29,6 +29,28 @@ The [Yang wavelength inequality](https://doi.org/10.1039/C7MH00129K) gives a req
 
 The stronger numerical result above fixes the array geometry, the gas and the acoustic law. The paper also derives a necessary condition from the difference between two allowed spectra. For one pair in the robust design that condition requires more than 15.264360 mm mean compliance length. No single percentage is asserted for arbitrary passive structures.
 
+## Check the downloaded files
+
+From a clean checkout, run this before generating new drawings.
+
+```sh
+python3 -B -m scripts.verify --archives-only
+```
+
+Expect **16 archived drawings** and **13,280 positions** across the four
+designs and four geometry settings. The check reads both released ZIPs
+in place. It compares the three manuscript files to the paper sources,
+checks all 269 drawing and reference files against the published inventory,
+and runs the independent geometry checker on every archived setting.
+ZIP compression and timestamps may differ. The member contents must match.
+
+To check a separate download, add `--fabrication path/to/fabrication.zip`
+or `--source path/to/absorber-source.zip`. A mismatch exits 2 before
+regeneration. Keep the supplied files for comparison with the original
+[release](https://github.com/nazeeh111/Quiet-Limit/tree/8f5cb0c36051b7bc9aabca3cd13d56475d0a3115/output).
+The public drawings reveal the design groups. This check cannot certify
+performance or provide a blinded packet.
+
 ## Reproduce from a clean checkout
 
 Use Python 3.10 or later. The numerical checker, prediction generator, mesh tools and release checks use only the standard library. Start in the repository root.

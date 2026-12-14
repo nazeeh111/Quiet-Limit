@@ -2,18 +2,70 @@
 import argparse
 import contextlib
 import csv
+from hashlib import sha256
 from io import StringIO
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from zipfile import ZipFile
+from zipfile import BadZipFile, Path as ZipPath, ZipFile
+from zlib import error as CompressionError
 from .spread import evaluate
 from .air_guard import verify_extensions
 from lab import blind, freeze
 from proof import cad as readback
 from proof.check import ROOT, verify
 from src import cad, predict, stress, model
+
+
+# The published inventory is an independent anchor for a downloaded archive.
+# Hashing the ZIP wrapper instead would also pin container timestamps and compression.
+INVENTORY = '9f99ea5e0a8180e34e437a545595e4efe8567427b6679dd360891a5aaf1ff831'
+FABRICATION = ROOT/'output/fabrication.zip'
+MANUSCRIPT = ROOT/'output/source/absorber-source.zip'
+
+
+def check_source(path):
+    with ZipFile(path) as archive:
+        if sorted(archive.namelist()) != ['geometry.pdf', 'main.tex', 'response.pdf']:
+            raise ValueError(f'{path}: unexpected LaTeX bundle contents')
+        for member in archive.infolist():
+            data = (ROOT/'paper'/member.filename).read_bytes()
+            if member.file_size != len(data) or archive.read(member) != data:
+                raise ValueError(f'{path}: stale manuscript member {member.filename}')
+
+
+def check_drawings(path):
+    """Compare the original packet, then run the independent reader on its members."""
+    with ZipFile(path) as archive:
+        names = archive.namelist()
+        if len(set(names)) != len(names) or names.count('SHA256SUMS') != 1:
+            raise ValueError(f'{path}: duplicate member or missing SHA256SUMS')
+        with archive.open('SHA256SUMS') as stream:
+            inventory = stream.read(64 * 1024)
+        if sha256(inventory).hexdigest() != INVENTORY:
+            raise ValueError(f'{path}: SHA256SUMS differs from the published inventory')
+        expected = {line[66:]: line[:64] for line in inventory.decode().splitlines()}
+        difference = set(names) ^ (expected.keys() | {'SHA256SUMS'})
+        if difference:
+            raise ValueError(f'{path}: unexpected or missing member {min(difference)}')
+        for name, digest in expected.items():
+            # Stream before parsing to keep the first pass independent of member sizes.
+            actual = sha256()
+            with archive.open(name) as stream:
+                for block in iter(lambda: stream.read(131072), b''):
+                    actual.update(block)
+            if actual.hexdigest() != digest:
+                raise ValueError(f'{path}: digest mismatch for {name}')
+        if archive.read('data/pretest.sha256') != freeze.MANIFEST.read_bytes():
+            raise ValueError('Archive and checkout use different pretest inventories')
+
+        counts = {}
+        for case in model.designs():
+            for variant in cad.variants():
+                packet = ZipPath(archive, f'drawings/{case}/{variant}/')
+                counts[case, variant] = readback.audit(packet, case, variant, variant == 'center')
+    return counts
 
 
 def compare_predictions(folder, names):
@@ -56,20 +108,30 @@ def audit_lot(root):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--extended',action='store_true',help='also repeat sensitivity, targets and lot QA')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--extended',action='store_true',help='also repeat sensitivity, targets and lot QA')
+    mode.add_argument('--archives-only', action='store_true',
+                      help='read the public ZIPs and pretest files without regenerating anything')
+    parser.add_argument('--fabrication', type=Path, default=FABRICATION,
+                        help='published reference ZIP to check (default: output/fabrication.zip)')
+    parser.add_argument('--source', type=Path, default=MANUSCRIPT,
+                        help='published manuscript ZIP to check')
     args=parser.parse_args()
     if Path.cwd()!=ROOT:
-        raise ValueError('start in repository root')
-    print('pretest',freeze.check(),flush=True)
+        parser.error('start in repository root')
+    try:
+        pretest = freeze.check()
+        check_source(args.source)
+        counts = check_drawings(args.fabrication)
+    except (OSError, ValueError, BadZipFile, RuntimeError, EOFError, CompressionError) as exc:
+        parser.error(f'{exc}. Compare with a clean release checkout. Keep the supplied files unchanged.')
+    print('pretest',pretest,flush=True)
+    print(f'Matched manuscript sources and {len(counts)} archived panel drawings '
+          f'({sum(counts.values()):,} positions).',flush=True)
+    if args.archives_only:
+        print('Archive check only. No continuous proof rerun or physical measurement.')
+        return
     subprocess.run([sys.executable,'-B','-m','unittest','discover','-s','tests'],check=True)
-    source=ROOT/'output/source/absorber-source.zip'
-    if source.exists():
-        with ZipFile(source) as z:
-            if sorted(z.namelist())!=['geometry.pdf','main.tex','response.pdf'] or z.testzip():
-                raise ValueError('unexpected LaTeX bundle')
-            for member in z.namelist():
-                if z.read(member)!=(ROOT/'paper'/member).read_bytes():
-                    raise ValueError('stale manuscript bundle')
     print('Running continuous proof and thickness exclusion',flush=True)
     output=StringIO()
     with contextlib.redirect_stdout(output):
