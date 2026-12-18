@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the paper below."
+title: "Quiet-Limit"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Quiet-Limit"
+keywords:
+  - acoustics
+  - microperforated panel
+  - manufacturing tolerance
+  - robust optimization
+preferred-citation:
+  type: article
+  title: "The thickness cost of manufacturing tolerance in a passive acoustic absorber"
+  authors:
+    - family-names: "Abdul-Hadi"
+      given-names: "Nazeeh"
+      orcid: "https://orcid.org/0009-0002-8713-2577"
+  doi: "10.5281/zenodo.25341426"
+  year: 2026
+  publisher:
+    name: "Zenodo"
